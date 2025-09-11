@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Mental Health Support System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">MindCare Campus</h1>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#chat" class="nav-link">AI Support</a></li>
+                <li><a href="#appointments" class="nav-link">Book Appointment</a></li>
+                <li><a href="#assessments" class="nav-link">Self-Assessment</a></li>
+                <li><a href="#resources" class="nav-link">Resources</a></li>
+                <li><a href="#forum" class="nav-link">Peer Support</a></li>
+                <li><a href="#admin" class="nav-link">Admin</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <h2>Welcome to Your Mental Health Support System</h2>
+                <p>A safe, confidential space for students to access mental health resources and support</p>
+                <div class="quick-actions">
+                    <button onclick="showSection('chat')" class="btn btn-primary">Talk to AI Assistant</button>
+                    <button onclick="showSection('appointments')" class="btn btn-secondary">Book Counselor</button>
+                    <button onclick="showSection('assessments')" class="btn btn-info">Take Assessment</button>
+                </div>
+            </div>
+            
+            <div class="crisis-banner">
+                <h3>⚠️ Need Immediate Help?</h3>
+                <p>Crisis Helpline: <strong>988</strong> (24/7)</p>
+                <p>Campus Emergency: <strong>911</strong></p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>🤖 AI Support Chat</h3>
+                    <p>Get instant coping strategies and mental health first aid</p>
+                </div>
+                <div class="feature-card">
+                    <h3>📅 Easy Booking</h3>
+                    <p>Schedule confidential appointments with campus counselors</p>
+                </div>
+                <div class="feature-card">
+                    <h3>📚 Resource Hub</h3>
+                    <p>Access videos, guides, and relaxation tools</p>
+                </div>
+                <div class="feature-card">
+                    <h3>👥 Peer Support</h3>
+                    <p>Connect anonymously with fellow students</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Chat Section -->
+        <section id="chat" class="section">
+            <h2>AI Mental Health Assistant</h2>
+            <div class="chat-container">
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message bot-message">
+                        <strong>MindCare Bot:</strong> Hello! I'm here to listen and provide support. How are you feeling today?
+                    </div>
+                </div>
+                <div class="chat-input-container">
+                    <input type="text" id="chatInput" placeholder="Type your message..." class="chat-input">
+                    <button onclick="sendMessage()" class="btn btn-primary">Send</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Appointments Section -->
+        <section id="appointments" class="section">
+            <h2>Book Counseling Appointment</h2>
+            <div class="appointment-form">
+                <form id="appointmentForm">
+                    <div class="form-group">
+                        <label for="counselor">Select Counselor:</label>
+                        <select id="counselor" required>
+                            <option value="">Choose a counselor...</option>
+                            <option value="Dr. Sarah Johnson">Dr. Sarah Johnson - General Counseling</option>
+                            <option value="Dr. Michael Chen">Dr. Michael Chen - Anxiety & Stress</option>
+                            <option value="Dr. Priya Sharma">Dr. Priya Sharma - Depression & Mood</option>
+                            <option value="Dr. James Wilson">Dr. James Wilson - Academic Stress</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="date">Preferred Date:</label>
+                        <input type="date" id="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="time">Preferred Time:</label>
+                        <select id="time" required>
+                            <option value="">Select time...</option>
+                            <option value="09:00">9:00 AM</option>
+                            <option value="10:00">10:00 AM</option>
+                            <option value="11:00">11:00 AM</option>
+                            <option value="14:00">2:00 PM</option>
+                            <option value="15:00">3:00 PM</option>
+                            <option value="16:00">4:00 PM</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Book Appointment</button>
+                </form>
+            </div>
+            <div id="appointmentsList" class="appointments-list">
+                <h3>Your Appointments</h3>
+                <div id="appointmentsContainer"></div>
+            </div>
+        </section>
+
+        <!-- Self-Assessment Section -->
+        <section id="assessments" class="section">
+            <h2>Mental Health Self-Assessment</h2>
+            <div class="assessment-selector">
+                <button onclick="showAssessment('phq9')" class="btn btn-secondary">PHQ-9 (Depression)</button>
+                <button onclick="showAssessment('gad7')" class="btn btn-secondary">GAD-7 (Anxiety)</button>
+            </div>
+            
+            <!-- PHQ-9 Assessment -->
+            <div id="phq9" class="assessment-form" style="display:none;">
+                <h3>Patient Health Questionnaire (PHQ-9)</h3>
+                <p>Over the last 2 weeks, how often have you been bothered by the following problems?</p>
+                <form id="phq9Form">
+                    <div class="question">
+                        <p>1. Little interest or pleasure in doing things</p>
+                        <div class="radio-group">
+                            <label><input type="radio" name="q1" value="0"> Not at all</label>
+                            <label><input type="radio" name="q1" value="1"> Several days</label>
+                            <label><input type="radio" name="q1" value="2"> More than half the days</label>
+                            <label><input type="radio" name="q1" value="3"> Nearly every day</label>
+                        </div>
+                    </div>
+                    <div class="question">
+                        <p>2. Feeling down, depressed, or hopeless</p>
+                        <div class="radio-group">
+                            <label><input type="radio" name="q2" value="0"> Not at all</label>
+                            <label><input type="radio" name="q2" value="1"> Several days</label>
+                            <label><input type="radio" name="q2" value="2"> More than half the days</label>
+                            <label><input type="radio" name="q2" value="3"> Nearly every day</label>
+                        </div>
+                    </div>
+                    <div class="question">
+                        <p>3. Trouble falling or staying asleep, or sleeping too much</p>
+                        <div class="radio-group">
+                            <label><input type="radio" name="q3" value="0"> Not at all</label>
+                            <label><input type="radio" name="q3" value="1"> Several days</label>
+                            <label><input type="radio" name="q3" value="2"> More than half the days</label>
+                            <label><input type="radio" name="q3" value="3"> Nearly every day</label>
+                        </div>
+                    </div>
+                    <div class="question">
+                        <p>4. Feeling tired or having little energy</p>
+                        <div class="radio-group">
+                            <label><input type="radio" name="q4" value="0"> Not at all</label>
+                            <label><input type="radio" name="q4" value="1"> Several days</label>
+                            <label><input type="radio" name="q4" value="2"> More than half the days</label>
+                            <label><input type="radio" name="q4" value="3"> Nearly every day</label>
+                        </div>
+                    </div>
+                    <div class="question">
+                        <p>5. Poor appetite or overeating</p>
+                        <div class="radio-group">
+                            <label><input type="radio" name="q5" value="0"> Not at all</label>
+                            <label><input type="radio" name="q5" value="1"> Several days</label>
+                            <label><input type="radio" name="q5" value="2"> More than half the days</label>
+                            <label><input type="radio" name="q5" value="3"> Nearly every day</label>
+                        </div>
+                    </div>
+                    <div class="question">
+                        <p>6. Feeling bad about yourself</p>
+                        <div class="radio-group">
+                            <label><input type="radio" name="q6" value="0"> Not at all</label>
+                            <label><input type="radio" name="q6" value="1"> Several days</label>
+                            <label><input type="radio" name="q6" value="2"> More than half the days</label>
+                            <label><input type="radio" name="q6" value="3"> Nearly every day</label>
+                        </div>
+                    </div>
+                    <div class="question">
+                        <p>7. Trouble concentrating on things</p>
+                        <div class="radio-group">
+                            <label><input type="radio" name="q7" value="0"> Not at all</label>
+                            <label><input type="radio" name="q7" value="1"> Several days</label>
+                            <label><input type="radio" name="q7" value="2"> More than half the days</label>
+                            <label><input type="radio" name="q7" value="3"> Nearly every day</label>
+                        </div>
+                    </div>
+                    <div class="question">
+                        <p>8. Moving or speaking slowly or being fidgety</p>
+                        <div class="radio-group">
+                            <label><input type="radio" name="q8" value="0"> Not at all</label>
+                            <label><input type="radio" name="q8" value="1"> Several days</label>
+                            <label><input type="radio" name="q8" value="2"> More than half the days</label>
+                            <label><input type="radio" name="q8" value="3"> Nearly every day</label>
+                        </div>
+                    </div>
+                    <div class="question">
+                        <p>9. Thoughts of self-harm</p>
+                        <div class="radio-group">
+                            <label><input type="radio" name="q9" value="0"> Not at all</label>
+                            <label><input type="radio" name="q9" value="1"> Several days</label>
+                            <label><input type="radio" name="q9" value="2"> More than half the days</label>
+                            <label><input type="radio" name="q9" value="3"> Nearly every day</label>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Submit Assessment</button>
+                </form>
+            </div>
+
+            <!-- GAD-7 Assessment -->
+            <div id="gad7" class="assessment-form" style="display:none;">
+                <h3>Generalized Anxiety Disorder 7-item (GAD-7)</h3>
+                <p>Over the last 2 weeks, how often have you been bothered by the following problems?</p>
+                <form id="gad7Form">
+                    <div class="question">
+                        <p>1. Feeling nervous, anxious, or on edge</p>
+                        <div class="radio-group">
+                            <label><input type="radio" name="g1" value="0"> Not at all</label>
+                            <label><input type="radio" name="g1" value="1"> Several days</label>
+                            <label><input type="radio" name="g1" value="2"> More than half the days</label>
+                            <label><input type="radio" name="g1" value="3"> Nearly every day</label>
+                        </div>
+                    </div>
+                    <div class="question">
+                        <p>2. Not being able to stop or control worrying</p>
+                        <div class="radio-group">
+                            <label><input type="radio" name="g2" value="0"> Not at all</label>
+                            <label><input type="radio" name="g2" value="1"> Several days</label>
+                            <label><input type="radio" name="g2" value="2"> More than half the days</label>
+                            <label><input type="radio" name="g2" value="3"> Nearly every day</label>
+                        </div>
+                    </div>
+                    <div class="question">
+                        <p>3. Worrying too much about different things</p>
+                        <div class="radio-group">
+                            <label><input type="radio" name="g3" value="0"> Not at all</label>
+                            <label><input type="radio" name="g3" value="1"> Several days</label>
+                            <label><input type="radio" name="g3" value="2"> More than half the days</label>
+                            <label><input type="radio" name="g3" value="3"> Nearly every day</label>
+                        </div>
+                    </div>
+                    <div class="question">
+                        <p>4. Trouble relaxing</p>
+                        <div class="radio-group">
+                            <label><input type="radio" name="g4" value="0"> Not at all</label>
+                            <label><input type="radio" name="g4" value="1"> Several days</label>
+                            <label><input type="radio" name="g4" value="2"> More than half the days</label>
+                            <label><input type="radio" name="g4" value="3"> Nearly every day</label>
+                        </div>
+                    </div>
+                    <div class="question">
+                        <p>5. Being so restless that it is hard to sit still</p>
+                        <div class="radio-group">
+                            <label><input type="radio" name="g5" value="0"> Not at all</label>
+                            <label><input type="radio" name="g5" value="1"> Several days</label>
+                            <label><input type="radio" name="g5" value="2"> More than half the days</label>
+                            <label><input type="radio" name="g5" value="3"> Nearly every day</label>
+                        </div>
+                    </div>
+                    <div class="question">
+                        <p>6. Becoming easily annoyed or irritable</p>
+                        <div class="radio-group">
+                            <label><input type="radio" name="g6" value="0"> Not at all</label>
+                            <label><input type="radio" name="g6" value="1"> Several days</label>
+                            <label><input type="radio" name="g6" value="2"> More than half the days</label>
+                            <label><input type="radio" name="g6" value="3"> Nearly every day</label>
+                        </div>
+                    </div>
+                    <div class="question">
+                        <p>7. Feeling afraid as if something awful might happen</p>
+                        <div class="radio-group">
+                            <label><input type="radio" name="g7" value="0"> Not at all</label>
+                            <label><input type="radio" name="g7" value="1"> Several days</label>
+                            <label><input type="radio" name="g7" value="2"> More than half the days</label>
+                            <label><input type="radio" name="g7" value="3"> Nearly every day</label>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Submit Assessment</button>
+                </form>
+            </div>
+
+            <div id="assessmentResult" class="assessment-result" style="display:none;">
+                <h3>Assessment Result</h3>
+                <div id="resultContent"></div>
+            </div>
+        </section>
+
+        <!-- Resources Section -->
+        <section id="resources" class="section">
+            <h2>Mental Health Resources</h2>
+            <div class="resources-grid">
+                <div class="resource-category">
+                    <h3>📹 Video Guides</h3>
+                    <ul id="videoResources"></ul>
+                </div>
+                <div class="resource-category">
+                    <h3>📖 Reading Materials</h3>
+                    <ul id="guideResources"></ul>
+                </div>
+                <div class="resource-category">
+                    <h3>🎵 Relaxation Audio</h3>
+                    <ul id="audioResources"></ul>
+                </div>
+                <div class="resource-category">
+                    <h3>📞 Helplines</h3>
+                    <ul id="helplineResources"></ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Peer Support Forum Section -->
+        <section id="forum" class="section">
+            <h2>Peer Support Forum</h2>
+            <div class="forum-container">
+                <button onclick="showNewPostForm()" class="btn btn-primary">Create New Post</button>
+                
+                <div id="newPostForm" class="new-post-form" style="display:none;">
+                    <h3>Share Your Thoughts</h3>
+                    <form id="forumPostForm">
+                        <div class="form-group">
+                            <input type="text" id="postTitle" placeholder="Title..." required>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="postContent" placeholder="Share your experience or ask for support..." rows="5" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="postAnonymous" checked> Post anonymously
+                            </label>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Post</button>
+                        <button type="button" onclick="hideNewPostForm()" class="btn btn-secondary">Cancel</button>
+                    </form>
+                </div>
+
+                <div id="forumPosts" class="forum-posts">
+                    <!-- Posts will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin Dashboard Section -->
+        <section id="admin" class="section">
+            <h2>Admin Dashboard</h2>
+            <div class="admin-stats">
+                <div class="stat-card">
+                    <h3>Total Users</h3>
+                    <p class="stat-number" id="totalUsers">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Total Appointments</h3>
+                    <p class="stat-number" id="totalAppointments">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Chat Sessions</h3>
+                    <p class="stat-number" id="totalChats">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Forum Posts</h3>
+                    <p class="stat-number" id="totalForumPosts">0</p>
+                </div>
+            </div>
+            
+            <div class="assessment-analytics">
+                <h3>Assessment Analytics</h3>
+                <div id="assessmentStats"></div>
+            </div>
+            
+            <button onclick="refreshAnalytics()" class="btn btn-primary">Refresh Analytics</button>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2024 MindCare Campus - Student Mental Health Support System</p>
+        <p>Confidential | Supportive | Always Available</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
