@@ -123,6 +123,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (chatInput) {
         chatInput.addEventListener('keypress', (e) => {
             if (e.key === 'Enter') {
+                e.preventDefault(); // guard against page reload if this input is ever placed inside a <form>
                 sendMessage();
             }
         });
@@ -314,27 +315,27 @@ async function loadResources() {
         const response = await fetch(`${API_URL}/resources`);
         const resources = await response.json();
         
-        // Videos
+        // Videos - open in the media modal
         const videoList = document.getElementById('videoResources');
         if (videoList && resources.videos) {
             videoList.innerHTML = resources.videos.map(video => 
-                `<li><a href="${video.url}">${video.title}</a></li>`
+                `<li><button class="resource-play-btn" onclick="playMedia('${escapeForJs(video.title)}', '${video.type || 'youtube'}', '${video.url}')">${video.title}</button></li>`
             ).join('');
         }
         
-        // Guides
+        // Guides - these are articles, keep as normal external links
         const guideList = document.getElementById('guideResources');
         if (guideList && resources.guides) {
             guideList.innerHTML = resources.guides.map(guide => 
-                `<li><a href="${guide.url}">${guide.title}</a></li>`
+                `<li><a href="${guide.url}" target="_blank" rel="noopener">${guide.title}</a></li>`
             ).join('');
         }
         
-        // Audio
+        // Audio - open in the media modal
         const audioList = document.getElementById('audioResources');
         if (audioList && resources.audio) {
             audioList.innerHTML = resources.audio.map(audio => 
-                `<li><a href="${audio.url}">${audio.title}</a></li>`
+                `<li><button class="resource-play-btn" onclick="playMedia('${escapeForJs(audio.title)}', '${audio.type || 'youtube'}', '${audio.url}')">${audio.title}</button></li>`
             ).join('');
         }
         
@@ -348,6 +349,32 @@ async function loadResources() {
     } catch (error) {
         console.error('Error loading resources:', error);
     }
+}
+
+// Escapes single quotes/backslashes so titles can be safely embedded in onclick="..."
+function escapeForJs(str) {
+    return String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+}
+
+// Media Modal Player
+function playMedia(title, type, src) {
+    document.getElementById('modalTitle').textContent = title;
+    const content = document.getElementById('modalContent');
+
+    if (type === 'audio') {
+        content.innerHTML = `<audio controls autoplay src="${src}"></audio>`;
+    } else if (type === 'video') {
+        content.innerHTML = `<video controls autoplay src="${src}"></video>`;
+    } else if (type === 'youtube') {
+        content.innerHTML = `<iframe width="100%" height="270" src="${src}?autoplay=1" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+    }
+
+    document.getElementById('mediaModal').style.display = 'flex';
+}
+
+function closeMedia() {
+    document.getElementById('mediaModal').style.display = 'none';
+    document.getElementById('modalContent').innerHTML = ''; // stop playback
 }
 
 // Forum Functions

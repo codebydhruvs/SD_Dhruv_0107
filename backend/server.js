@@ -13,6 +13,15 @@ app.use(cors());
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
 
+// Serve the frontend (index.html, app.js, styles.css) from this same server.
+// server.js lives in /backend, and the frontend files live in a sibling /frontend
+// folder, so we point express.static there instead of __dirname.
+// This avoids using a separate live-reload dev server (e.g. VS Code "Live Server"),
+// which was watching the whole project folder — including the SQLite database file —
+// and reloading the page every time a chat message wrote a new row to the DB.
+const FRONTEND_DIR = path.join(__dirname, '..', 'frontend');
+app.use(express.static(FRONTEND_DIR));
+
 // Database initialization
 const db = new sqlite3.Database('../database/mental_health.db');
 
@@ -313,19 +322,20 @@ app.get('/api/admin/analytics', (req, res) => {
 app.get('/api/resources', (req, res) => {
     const resources = {
         videos: [
-            { id: 1, title: 'Breathing Exercises for Anxiety', url: '#', category: 'anxiety' },
-            { id: 2, title: 'Progressive Muscle Relaxation', url: '#', category: 'stress' },
-            { id: 3, title: 'Mindfulness Meditation Guide', url: '#', category: 'mindfulness' }
+            { id: 1, title: 'Breathing Exercises for Anxiety', url: 'https://www.youtube.com/embed/aXItOY0sLRY', type: 'youtube', category: 'anxiety' },
+            { id: 2, title: 'Progressive Muscle Relaxation', url: 'https://www.youtube.com/embed/1nZEdqcGVzo', type: 'youtube', category: 'stress' },
+            { id: 3, title: 'Mindfulness Meditation Guide', url: 'https://www.youtube.com/embed/ZToicYcHIOU', type: 'youtube', category: 'mindfulness' }
         ],
         guides: [
-            { id: 1, title: 'Understanding Depression', url: '#', category: 'depression' },
-            { id: 2, title: 'Exam Stress Management', url: '#', category: 'academic' },
-            { id: 3, title: 'Sleep Hygiene Tips', url: '#', category: 'sleep' }
+            // These stay as regular links since they're articles, not media
+            { id: 1, title: 'Understanding Depression', url: 'https://www.nimh.nih.gov/health/topics/depression', category: 'depression' },
+            { id: 2, title: 'Exam Stress Management', url: 'https://www.helpguide.org/mental-health/stress/stress-management', category: 'academic' },
+            { id: 3, title: 'Sleep Hygiene Tips', url: 'https://www.sleepfoundation.org/sleep-hygiene', category: 'sleep' }
         ],
         audio: [
-            { id: 1, title: 'Calming Nature Sounds', url: '#', category: 'relaxation' },
-            { id: 2, title: 'Guided Sleep Meditation', url: '#', category: 'sleep' },
-            { id: 3, title: 'Focus Music for Study', url: '#', category: 'academic' }
+            { id: 1, title: 'Calming Nature Sounds', url: 'https://www.youtube.com/embed/eKFTSSKCzWA', type: 'youtube', category: 'relaxation' },
+            { id: 2, title: 'Guided Sleep Meditation', url: 'https://www.youtube.com/embed/aEqlQvczMJQ', type: 'youtube', category: 'sleep' },
+            { id: 3, title: 'Focus Music for Study', url: 'https://www.youtube.com/embed/5qap5aO4i9A', type: 'youtube', category: 'academic' }
         ],
         helplines: [
             { name: 'National Crisis Helpline', number: '988', available: '24/7' },
